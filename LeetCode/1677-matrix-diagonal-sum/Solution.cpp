@@ -5,11 +5,14 @@ public:
         int sum = 0;
 
         for(int i = 0; i < n; i++){
-            sum += mat[i][i];
-            sum += mat[i][n-i-1];
-        }
-        if(n%2 != 0){
-            sum -= mat[n/2][n/2];
+            for(int j = 0; j < n; j++){
+                if(i == j){
+                    sum += mat[i][j];
+                }
+                if(i != j && j == n-i-1){
+                    sum += mat[i][j];
+                }
+            }
         }
         return sum;
     }
